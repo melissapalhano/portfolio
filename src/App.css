@@ -182,3 +182,7 @@
     border-right-color: var(--border);
   }
 }
+
+.mp-logo {
+  filter: drop-shadow(0 0 24px rgba(34, 211, 238, 0.35));
+}

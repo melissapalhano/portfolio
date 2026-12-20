@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="MP logo">
+  <defs>
+    <linearGradient id="mp-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1426"/>
+      <stop offset="1" stop-color="#090e1c"/>
+    </linearGradient>
+    <radialGradient id="mp-trace" gradientUnits="userSpaceOnUse" cx="300" cy="300" r="280">
+      <stop offset="0" stop-color="#36f1e6"/>
+      <stop offset="0.42" stop-color="#1fc8ee"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </radialGradient>
+    <linearGradient id="mp-letter" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8bfbff"/>
+      <stop offset="1" stop-color="#1fb6e8"/>
+    </linearGradient>
+    <filter id="mp-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3.2" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- app-icon background -->
+  <rect x="8" y="8" width="584" height="584" rx="124" fill="url(#mp-bg)" stroke="#1c2b45" stroke-width="2"/>
+
+  <!-- circuit traces + pins + vias, drawn once for the top edge then rotated 4x -->
+  <g fill="none" stroke="url(#mp-trace)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" filter="url(#mp-glow)">
+    <g id="mp-side">
+      <!-- pins -->
+      <g fill="url(#mp-trace)" stroke="none">
+        <rect x="252" y="186" width="12" height="26" rx="3"/>
+        <rect x="273" y="186" width="12" height="26" rx="3"/>
+        <rect x="294" y="186" width="12" height="26" rx="3"/>
+        <rect x="315" y="186" width="12" height="26" rx="3"/>
+        <rect x="336" y="186" width="12" height="26" rx="3"/>
+      </g>
+      <!-- traces -->
+      <path d="M300 186 V72"/>
+      <path d="M279 186 V150 H232 V92"/>
+      <path d="M321 186 V150 H368 V92"/>
+      <path d="M258 186 V128 H168 V96"/>
+      <path d="M342 186 V128 H432 V96"/>
+      <path d="M214 214 L150 150"/>
+      <!-- vias -->
+      <g fill="url(#mp-bg)">
+        <circle cx="300" cy="72" r="9"/>
+        <circle cx="232" cy="92" r="9"/>
+        <circle cx="368" cy="92" r="9"/>
+        <circle cx="168" cy="96" r="9"/>
+        <circle cx="432" cy="96" r="9"/>
+        <circle cx="150" cy="150" r="9"/>
+      </g>
+    </g>
+    <use href="#mp-side" transform="rotate(90 300 300)"/>
+    <use href="#mp-side" transform="rotate(180 300 300)"/>
+    <use href="#mp-side" transform="rotate(270 300 300)"/>
+  </g>
+
+  <!-- CPU chip -->
+  <rect x="210" y="210" width="180" height="180" rx="26" fill="#101a32" stroke="url(#mp-trace)" stroke-width="5"/>
+  <rect x="222" y="222" width="156" height="156" rx="18" fill="none" stroke="#1b2b4a" stroke-width="2"/>
+
+  <!-- MP monogram (hollow neon-tube outline) -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- outer cyan rails -->
+    <g stroke="url(#mp-letter)" stroke-width="15" filter="url(#mp-glow)">
+      <path d="M256 348 V252 L300 314 L344 252 V348"/>
+      <path d="M344 256 H367 C390 256 390 303 367 303 H344"/>
+    </g>
+    <!-- inner dark channel that hollows the letters -->
+    <g stroke="#101a32" stroke-width="5.5">
+      <path d="M256 348 V252 L300 314 L344 252 V348"/>
+      <path d="M344 256 H367 C390 256 390 303 367 303 H344"/>
+    </g>
+  </g>
+</svg>
